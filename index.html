@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>OfficeDesk</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=optional"
     rel="stylesheet">
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzAwMkM1RiIvPjxyZWN0IHg9IjQiIHk9IjciIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNCIgcng9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTExIDIxaDEwTTE2IDIxdjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=">
@@ -110,7 +110,7 @@
       // Assets      → Stale While Revalidate (fast + background update)
       // Update mila → Auto page reload — user kuch na kare
       const swCode = `
-const CACHE = 'officedesk-assets-v10';
+const CACHE = 'officedesk-assets-v11';
 const STATIC_ASSETS = [
   './workspace.css','./smart-inputs.js','./ppt-template.js','./heads.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
 ];
@@ -207,10 +207,6 @@ self.addEventListener('notificationclick', e => {
                 });
               });
 
-              let refreshing = false;
-              navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (!refreshing) { refreshing = true; window.location.reload(); }
-              });
             })
             .catch(() => {});
         } catch (e) {}
@@ -573,8 +569,6 @@ self.addEventListener('notificationclick', e => {
 
     .view.active {
       display: block;
-      animation: fadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      will-change: transform, opacity;
     }
 
     .view-letterheads-container.active {
@@ -590,18 +584,6 @@ self.addEventListener('notificationclick', e => {
       flex: 1;
       border: none;
       display: block;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 8px, 0);
-      }
-
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
     }
 
     .ph {
@@ -1077,7 +1059,6 @@ self.addEventListener('notificationclick', e => {
       background: linear-gradient(90deg, transparent, rgba(0, 44, 95, 0.08), transparent);
       transform: translateX(-100%) skewX(-15deg);
       pointer-events: none;
-      animation: shine 4s ease-in-out infinite;
     }
 
     [data-theme=dark] .welcome::after {
@@ -1148,16 +1129,6 @@ self.addEventListener('notificationclick', e => {
       gap: 14px;
     }
 
-    @keyframes shine {
-      0% {
-        transform: translateX(-100%) skewX(-15deg);
-      }
-
-      100% {
-        transform: translateX(250%) skewX(-15deg);
-      }
-    }
-
     .tool-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1187,10 +1158,6 @@ self.addEventListener('notificationclick', e => {
 
     [data-theme=dark] .tool-card::after {
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
-    }
-
-    .tool-card.live::after {
-      animation: shine 3.6s ease-in-out infinite;
     }
 
     .tool-card:hover {
@@ -1386,7 +1353,6 @@ self.addEventListener('notificationclick', e => {
       border-radius: 20px 20px 0 0;
       z-index: 400;
       transform: translate3d(0, 100%, 0);
-      will-change: transform;
       transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.18);
@@ -1445,34 +1411,8 @@ self.addEventListener('notificationclick', e => {
       overflow: hidden;
     }
 
-    .drawer-item::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -60%;
-      width: 40%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-      transform: skewX(-15deg);
-      animation: drawerShine 3.2s ease-in-out infinite;
-    }
-
     [data-theme=dark] .drawer-item::after {
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
-    }
-
-    @keyframes drawerShine {
-      0% {
-        left: -60%;
-      }
-
-      50% {
-        left: 120%;
-      }
-
-      100% {
-        left: 120%;
-      }
     }
 
     .drawer-item:active {
@@ -1548,26 +1488,9 @@ self.addEventListener('notificationclick', e => {
     }
 
     .close-arrow {
-      animation: bounceDown 1.8s ease-in-out infinite;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    @keyframes bounceDown {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      30% {
-        transform: translateY(4px);
-      }
-
-      60% {
-        transform: translateY(-2px);
-      }
     }
 
     @media(max-width:900px) {
@@ -1817,32 +1740,8 @@ self.addEventListener('notificationclick', e => {
       margin-right: 8px;
     }
 
-    .user-badge::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 50%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-      transform: skewX(-15deg);
-      animation: badgeShine 3s infinite;
-      pointer-events: none;
-    }
-
     [data-theme=dark] .user-badge::after {
       background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-    }
-
-    @keyframes badgeShine {
-      0% {
-        left: -100%;
-      }
-
-      20%,
-      100% {
-        left: 200%;
-      }
     }
 
     .user-badge:hover {
@@ -1948,7 +1847,7 @@ self.addEventListener('notificationclick', e => {
       line-height: 1.5;
     }
   </style>
-  <link rel="stylesheet" href="./workspace.css?v=10">
+  <link rel="stylesheet" href="./workspace.css?v=11">
   <script defer src="./smart-inputs.js"></script>
 </head>
 
@@ -2445,19 +2344,19 @@ self.addEventListener('notificationclick', e => {
   <nav class="bnav" id="mainBnav" aria-label="Quick navigation">
     <button class="bnav-item active" data-view="dashboard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="2.3"/><rect x="13" y="3" width="8" height="8" rx="2.3"/><rect x="3" y="13" width="8" height="8" rx="2.3"/><rect x="13" y="13" width="8" height="8" rx="2.3"/></svg>
-      Home
+      <span class="bnav-label">Home</span>
     </button>
     <button class="bnav-item" data-view="letterheads">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 7 6.8 5a2 2 0 0 0 2.4 0L20 7"/></svg>
-      Letter Heads
+      <span class="bnav-label">Letter Heads</span>
     </button>
     <button class="bnav-item" data-view="keycode">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="10" r="4.5"/><path d="M12.2 11.8 21 17v3h-3v-2h-3v-2l-4-2.35M7 9h.01"/></svg>
-      Key Code
+      <span class="bnav-label">Key Code</span>
     </button>
     <button class="bnav-item" data-view="pwareg">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m8 14 2.5 2.5L16 11"/></svg>
-      PWA Regular
+      <span class="bnav-label">PWA Regular</span>
     </button>
     <button class="bnav-more" id="bnavMore" aria-controls="navDrawer" aria-expanded="false" onclick="toggleDrawer()">
       <div class="more-arrow">
@@ -2465,7 +2364,7 @@ self.addEventListener('notificationclick', e => {
           <polyline points="18 15 12 9 6 15" />
         </svg>
       </div>
-      More
+      <span class="bnav-label">More</span>
     </button>
   </nav>
 
@@ -2846,7 +2745,6 @@ self.addEventListener('notificationclick', e => {
         closeDrawer();
       } else {
         overlay.classList.add('open');
-        requestAnimationFrame(() => overlay.classList.add('visible'));
         drawer.inert = false;
         drawer.classList.add('open');
         moreBtn.setAttribute('aria-expanded', 'true');
@@ -2859,16 +2757,12 @@ self.addEventListener('notificationclick', e => {
       const overlay = document.getElementById('drawerOverlay');
       const drawer = document.getElementById('navDrawer');
       const moreBtn = document.getElementById('bnavMore');
-      overlay.classList.remove('visible');
+      overlay.classList.remove('open');
       if (drawer.contains(document.activeElement)) moreBtn.focus({ preventScroll: true });
       drawer.inert = true;
       drawer.classList.remove('open');
       moreBtn.setAttribute('aria-expanded', 'false');
       moreBtn.classList.remove('open');
-      setTimeout(() => {
-        if (drawer.classList.contains('open')) return;
-        overlay.classList.remove('open');
-      }, 320);
     }
 
     document.getElementById("navDrawer").addEventListener("keydown", event => {
@@ -2877,7 +2771,7 @@ self.addEventListener('notificationclick', e => {
 
     function drawerNav(v) {
       closeDrawer();
-      setTimeout(() => switchView(v), 80);
+      switchView(v);
     }
 
     (function () {
