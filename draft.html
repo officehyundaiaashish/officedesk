@@ -269,9 +269,11 @@
             background: #c93b3b;
         }
     </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-drafts">
     <div class="modal-overlay" id="customModal">
         <div class="modal-box">
             <div class="modal-msg" id="modalMsg">Are you sure?</div>
@@ -282,10 +284,12 @@
         </div>
     </div>
     <div class="ph">
-        <div class="ph-title">Drafts</div>
+        <h1 class="ph-title">Drafts</h1>
+        <input class="draft-search" id="draft-search" type="search" aria-label="Search drafts" placeholder="Search by VIN or form">
     </div>
     <div class="container">
         <div class="drafts-list" id="drafts-list"></div>
+        <p class="empty-state" id="draft-no-results" role="status" hidden>No matching drafts.</p>
         <div class="btn-row" id="clear-btn-row" style="display: none;">
             <button class="btn btn-danger" onclick="clearAllDrafts()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -389,6 +393,17 @@
             return Object.values(draft.photos).filter(p => p && p.dataUrl).length;
         }
 
+        const draftSearch = document.getElementById('draft-search');
+        function filterDrafts() {
+            const query = draftSearch.value.trim().toLowerCase();
+            const items = [...document.querySelectorAll('#drafts-list .hist-item')];
+            for (const item of items) {
+                item.hidden = !item.textContent.toLowerCase().includes(query);
+            }
+            document.getElementById('draft-no-results').hidden = !items.length || items.some(item => !item.hidden);
+        }
+        draftSearch.addEventListener('input', filterDrafts);
+
         function renderDrafts() {
             const list = document.getElementById('drafts-list');
             const clearRow = document.getElementById('clear-btn-row');
@@ -407,6 +422,7 @@
                 if (uniqueDrafts.length === 0) {
                     list.innerHTML = '<div class="empty-state">No saved drafts yet.</div>';
                     clearRow.style.display = 'none';
+                    filterDrafts();
                     return;
                 }
 
@@ -442,6 +458,7 @@
 
                     list.appendChild(item);
                 });
+                filterDrafts();
             }).catch(() => {
                 list.innerHTML = '<div class="empty-state">No saved drafts yet.</div>';
                 clearRow.style.display = 'none';

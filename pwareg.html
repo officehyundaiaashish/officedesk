@@ -1270,9 +1270,11 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-form">
 
   <div class="modal-overlay" id="customModal">
     <div class="modal-box">
@@ -1541,6 +1543,7 @@
         dt?.addEventListener('click', a); handleKeyClick(dt, a);
         // Auto-format DD-MM-YYYY as user types
         manEl?.addEventListener('input', () => {
+          CAL[id].date = null;
           let v = manEl.value.replace(/[^0-9]/g, '');
           if (v.length > 2) v = v.slice(0, 2) + '-' + v.slice(2);
           if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
@@ -1549,7 +1552,7 @@
           if (v.length === 10) {
             const [dd, mm, yyyy] = v.split('-').map(Number);
             const d = new Date(yyyy, mm - 1, dd);
-            if (!isNaN(d) && d.getFullYear() === yyyy) {
+            if (d.getFullYear() === yyyy && d.getMonth() === mm - 1 && d.getDate() === dd) {
               if (!CAL[id]) CAL[id] = {};
               Object.assign(CAL[id], { date: d, year: d.getFullYear(), month: d.getMonth(), open: false, view: 'days' });
               const dv = document.getElementById('dv_' + id); if (dv) { dv.textContent = v; dv.classList.remove('empty'); }

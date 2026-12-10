@@ -1143,9 +1143,11 @@
       opacity: 0.88;
     }
   </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-form">
   <div class="modal-overlay" id="kcModalOverlay">
     <div class="modal-box">
       <div class="modal-msg" id="kcModalMsg">Are you sure?</div>
@@ -1908,10 +1910,12 @@
       const ico = document.getElementById('dico_kc-date');
       if (di) {
         di.addEventListener('input', () => {
+          if (_KC_CAL['kc-date']) _KC_CAL['kc-date'].date = null;
+          document.getElementById('kc-date').value = '';
           const v = di.value.trim();
           if (/^\d{2}-\d{2}-\d{4}$/.test(v)) {
             const p = v.split('-'); const d = new Date(+p[2], +p[1] - 1, +p[0]);
-            if (!isNaN(d)) {
+            if (d.getFullYear() === +p[2] && d.getMonth() === +p[1] - 1 && d.getDate() === +p[0]) {
               if (!_KC_CAL['kc-date']) _KC_CAL['kc-date'] = {};
               Object.assign(_KC_CAL['kc-date'], { date: d, year: d.getFullYear(), month: d.getMonth(), view: 'days' });
               const hid = document.getElementById('kc-date');

@@ -1187,9 +1187,11 @@
       opacity: 0.88;
     }
   </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-form">
   <div class="modal-overlay" id="alcModalOverlay">
     <div class="modal-box" id="alcModalBox">
       <div class="modal-msg" id="alcModalMsg">Are you sure?</div>
@@ -1610,10 +1612,12 @@
       // Manual text input wiring
       if (di) {
         di.addEventListener('input', () => {
+          if (_CAL[id]) _CAL[id].date = null;
+          document.getElementById(id).value = 'NA';
           const val = di.value.trim();
           if (/^\d{2}\/\d{2}\/\d{4}$/.test(val)) {
             const p = val.split('/'); const d = new Date(+p[2], +p[1] - 1, +p[0]);
-            if (!isNaN(d)) {
+            if (d.getFullYear() === +p[2] && d.getMonth() === +p[1] - 1 && d.getDate() === +p[0]) {
               if (!_CAL[id]) _CAL[id] = {};
               Object.assign(_CAL[id], { date: d, year: d.getFullYear(), month: d.getMonth(), view: 'days' });
               const hid = document.getElementById(id);

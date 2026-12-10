@@ -1242,9 +1242,11 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-form">
 
   <div class="modal-overlay" id="customModal">
     <div class="modal-box">
@@ -1528,6 +1530,7 @@
         dt?.addEventListener('click', a); handleKeyClick(dt, a);
         // Manual input: auto-format as user types
         manEl?.addEventListener('input', () => {
+          CAL[id].date = null;
           let v = manEl.value.replace(/[^0-9]/g, '');
           if (v.length > 2) v = v.slice(0, 2) + '-' + v.slice(2);
           if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
@@ -1537,7 +1540,7 @@
           if (v.length === 10) {
             const [dd, mm, yyyy] = v.split('-').map(Number);
             const d = new Date(yyyy, mm - 1, dd);
-            if (!isNaN(d)) { CAL[id].date = d; CAL[id].year = d.getFullYear(); CAL[id].month = d.getMonth(); }
+            if (d.getFullYear() === yyyy && d.getMonth() === mm - 1 && d.getDate() === dd) { CAL[id].date = d; CAL[id].year = d.getFullYear(); CAL[id].month = d.getMonth(); }
           }
         });
       });

@@ -110,9 +110,9 @@
       // Assets      → Stale While Revalidate (fast + background update)
       // Update mila → Auto page reload — user kuch na kare
       const swCode = `
-const CACHE = 'officedesk-assets-v1';
+const CACHE = 'officedesk-assets-v3';
 const STATIC_ASSETS = [
-  './ppt-template.js','./head.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
+  './workspace.css','./smart-inputs.js','./ppt-template.js','./heads.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
 ];
 
 self.addEventListener('install', e => {
@@ -1596,7 +1596,7 @@ self.addEventListener('notificationclick', e => {
       }
     }
 
-    @media(max-width:640px) {
+    @media(max-width:768px) {
       .sidebar,
       .sb-toggle {
         display: none;
@@ -1967,11 +1967,13 @@ self.addEventListener('notificationclick', e => {
       line-height: 1.5;
     }
   </style>
+  <link rel="stylesheet" href="./workspace.css">
+  <script defer src="./smart-inputs.js"></script>
 </head>
 
-<body>
+<body class="office-dashboard">
   <header class="hdr">
-    <button class="tbtn sb-toggle active" id="sbToggle" title="Hide / Show sidebar" aria-label="Toggle sidebar">
+    <button class="tbtn sb-toggle active" id="sbToggle" title="Hide / Show sidebar" aria-label="Toggle sidebar" aria-controls="workspaceSidebar" aria-expanded="true">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" />
         <line x1="9" y1="3" x2="9" y2="21" />
@@ -1992,23 +1994,23 @@ self.addEventListener('notificationclick', e => {
         <polyline points="9 22 9 12 15 12 15 22" />
       </svg><b id="bc">Dashboard</b></div>
     <div class="hdr-right">
-      <div class="user-badge" onclick="openProfile()">
-        <img id="ub-img" class="ub-av" style="display:none">
+      <button type="button" class="user-badge" aria-label="Open profile" onclick="openProfile()">
+        <img id="ub-img" class="ub-av" alt="" style="display:none">
         <div id="ub-txt" class="ub-av">A</div>
         <span id="ub-name" class="ub-nm">User</span>
-      </div>
+      </button>
 
-      <button class="btn btn-p" id="saveDraftBtn"
+      <button class="btn btn-p" id="saveDraftBtn" aria-label="Save draft" title="Save draft"
         style="display:none; padding: 6px 12px; font-size: 12px; height: 34px;" onclick="saveCurrentFormDraft()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
           <polyline points="17 21 17 13 7 13 7 21" />
           <polyline points="7 3 7 8 15 8" />
         </svg>
-        Save Draft
+        <span>Save draft</span>
       </button>
 
-      <button class="tbtn" id="themeBtn" title="Toggle theme">
+      <button class="tbtn" id="themeBtn" aria-label="Dark mode" aria-pressed="false" title="Toggle theme">
         <svg id="ico-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2">
           <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
@@ -2029,9 +2031,9 @@ self.addEventListener('notificationclick', e => {
     </div>
   </header>
   <div class="layout">
-    <aside class="sidebar collapsed">
+    <nav class="sidebar" id="workspaceSidebar" aria-label="OfficeDesk navigation">
       <div class="sb-sec">
-        <div class="sb-lbl">Main</div>
+        <div class="sb-lbl">Workspace</div>
         <button class="nav-item active" data-view="dashboard" title="Dashboard">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7" />
@@ -2107,14 +2109,13 @@ self.addEventListener('notificationclick', e => {
         </button>
       </div>
       <div class="sb-ver">OfficeDesk &nbsp;·&nbsp; Aashish Giri H</div>
-    </aside>
+    </nav>
     <main class="main">
       <div class="view active" id="view-dashboard">
         <div class="welcome">
           <div class="wt">
-            <h2>OfficeDesk — Dealership Utility Suite</h2>
-            <p>Browser-based tools for the generating warranty PPTs, service reports and
-              more.</p>
+            <h1>OfficeDesk</h1>
+            <p>Dealership tools for warranty claims, service reports, and letterheads.</p>
           </div>
           <div class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
               <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -2127,7 +2128,7 @@ self.addEventListener('notificationclick', e => {
         </div>
 
         <div class="tools-grid">
-          <div class="tool-card live" onclick="switchView('letterheads')">
+          <button type="button" class="tool-card live" onclick="switchView('letterheads')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -2138,9 +2139,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">Letter Heads</div>
               <span class="tag tag-live" style="margin-top:5px">DOCX</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('keycode')">
+          <button type="button" class="tool-card live" onclick="switchView('keycode')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="11" width="18" height="11" rx="2" />
@@ -2151,9 +2152,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">Key Code Form</div>
               <span class="tag tag-live" style="margin-top:5px">XLS</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('pwareg')">
+          <button type="button" class="tool-card live" onclick="switchView('pwareg')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -2166,9 +2167,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">PWA Regular</div>
               <span class="tag tag-live" style="margin-top:5px">XLSX</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('etm')">
+          <button type="button" class="tool-card live" onclick="switchView('etm')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -2181,9 +2182,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">ETM Form</div>
               <span class="tag tag-live" style="margin-top:5px">PPT</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('agm')">
+          <button type="button" class="tool-card live" onclick="switchView('agm')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -2197,9 +2198,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">AGM Form</div>
               <span class="tag tag-live" style="margin-top:5px">XLSX</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('alcazar')">
+          <button type="button" class="tool-card live" onclick="switchView('alcazar')">
             <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
@@ -2212,9 +2213,9 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name">Alcazar Form</div>
               <span class="tag tag-live" style="margin-top:5px">PPT</span>
             </div>
-          </div>
+          </button>
 
-          <div class="tool-card live" onclick="switchView('backup')" style="border-color: var(--accent); background: var(--accent-s);">
+          <button type="button" class="tool-card live" onclick="switchView('backup')" style="border-color: var(--accent); background: var(--accent-s);">
             <div class="tool-icon" style="background:var(--accent);color:#fff">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
@@ -2226,7 +2227,7 @@ self.addEventListener('notificationclick', e => {
               <div class="tool-name" style="color: var(--accent); font-weight: 600;">Backup & Restore</div>
               <span class="tag tag-live" style="margin-top:5px; background: var(--accent); color: #fff;">Cloud & Local</span>
             </div>
-          </div>
+          </button>
         </div>
 
       </div>
@@ -2449,7 +2450,7 @@ self.addEventListener('notificationclick', e => {
   </div>
 
   <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
-  <div class="drawer" id="navDrawer">
+  <nav class="drawer" id="navDrawer" aria-label="All tools" inert>
     <div class="drawer-handle"></div>
     <div class="drawer-title">All Tools</div>
     <div class="drawer-items">
@@ -2576,9 +2577,9 @@ self.addEventListener('notificationclick', e => {
         Close
       </button>
     </div>
-  </div>
+  </nav>
 
-  <nav class="bnav" id="mainBnav">
+  <nav class="bnav" id="mainBnav" aria-label="Quick navigation">
     <button class="bnav-item active" data-view="dashboard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="3" y="3" width="7" height="7" />
@@ -2611,7 +2612,7 @@ self.addEventListener('notificationclick', e => {
       </svg>
       PWA Regular
     </button>
-    <button class="bnav-more" id="bnavMore" onclick="toggleDrawer()">
+    <button class="bnav-more" id="bnavMore" aria-controls="navDrawer" aria-expanded="false" onclick="toggleDrawer()">
       <div class="more-arrow" id="moreArrow">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="18 15 12 9 6 15" />
@@ -2648,9 +2649,13 @@ self.addEventListener('notificationclick', e => {
       const sbBtn = document.getElementById("sbToggle");
       const applySidebar = (collapsed) => {
         if (sbEl) sbEl.classList.toggle("collapsed", collapsed);
-        if (sbBtn) sbBtn.classList.toggle("active", collapsed);
+        if (sbBtn) {
+          sbBtn.classList.toggle("active", collapsed);
+          sbBtn.setAttribute("aria-expanded", String(!collapsed));
+        }
       };
-      applySidebar(localStorage.getItem("od-sb-collapsed") !== "0");
+      applySidebar(localStorage.getItem("od-sb-collapsed") === "1");
+      switchView("dashboard");
       if (sbBtn) {
         sbBtn.addEventListener("click", () => {
           const next = !sbEl.classList.contains("collapsed");
@@ -2677,8 +2682,14 @@ self.addEventListener('notificationclick', e => {
 
     function switchView(v) {
       document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-item,.bnav-item").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".drawer-item").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item, .bnav-item, .drawer-item").forEach(el => {
+        const current = el.dataset.view === v;
+        el.classList.toggle("active", current);
+        if (current) el.setAttribute("aria-current", "page");
+        else el.removeAttribute("aria-current");
+      });
+      document.getElementById("bnavMore").classList.toggle("active",
+        !document.querySelector(`.bnav-item[data-view="${v}"]`));
 
       const view = document.getElementById("view-" + v);
       if (view) view.classList.add("active");
@@ -2687,9 +2698,6 @@ self.addEventListener('notificationclick', e => {
       if (mainEl) {
         mainEl.classList.toggle("full-bleed", v !== "dashboard" && v !== "backup");
       }
-
-      document.querySelectorAll(`.nav-item[data-view="${v}"],.bnav-item[data-view="${v}"]`).forEach(el => el.classList.add("active"));
-      document.querySelectorAll(`.drawer-item[data-view="${v}"]`).forEach(el => el.classList.add("active"));
 
       const labels = { dashboard: "Dashboard", drafts: "Drafts", backup: "Backup & Restore", alcazar: "Alcazar Form", keycode: "Key Code Form", letterheads: "Letter Heads", pwareg: "PWA Regular", etm: "ETM Form", agm: "AGM Form" };
       document.title = "OfficeDesk : " + (labels[v] || "Utility Suite");
@@ -2714,6 +2722,7 @@ self.addEventListener('notificationclick', e => {
 
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("themeBtn").setAttribute("aria-pressed", String(t === "dark"));
       localStorage.setItem("od-theme", t);
       document.getElementById("ico-moon").style.display = t === "dark" ? "none" : "";
       document.getElementById("ico-sun").style.display = t === "dark" ? "" : "none";
@@ -2972,7 +2981,10 @@ self.addEventListener('notificationclick', e => {
       } else {
         overlay.classList.add('open');
         requestAnimationFrame(() => overlay.classList.add('visible'));
+        drawer.inert = false;
         drawer.classList.add('open');
+        moreBtn.setAttribute('aria-expanded', 'true');
+        (drawer.querySelector('[aria-current=page]') || drawer.querySelector('button')).focus({ preventScroll: true });
         moreBtn.classList.add('open');
         arrow.style.animation = 'none';
         arrow.style.transform = 'rotate(180deg)';
@@ -2986,15 +2998,23 @@ self.addEventListener('notificationclick', e => {
       const moreBtn = document.getElementById('bnavMore');
       const arrow = document.getElementById('moreArrow');
       overlay.classList.remove('visible');
+      if (drawer.contains(document.activeElement)) moreBtn.focus({ preventScroll: true });
+      drawer.inert = true;
       drawer.classList.remove('open');
+      moreBtn.setAttribute('aria-expanded', 'false');
       moreBtn.classList.remove('open');
       arrow.style.transform = 'rotate(0deg)';
       setTimeout(() => {
+        if (drawer.classList.contains('open')) return;
         overlay.classList.remove('open');
         arrow.style.animation = 'bounceArrow 1.8s ease-in-out infinite';
         arrow.style.transition = '';
       }, 320);
     }
+
+    document.getElementById("navDrawer").addEventListener("keydown", event => {
+      if (event.key === "Escape") closeDrawer();
+    });
 
     function drawerNav(v) {
       closeDrawer();
