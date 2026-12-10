@@ -1,5 +1,6 @@
 (() => {
   const editable = 'input:not([type="file"], [type="hidden"], [readonly], [disabled]), textarea:not([readonly], [disabled])';
+  const autofillControls = 'form, select, textarea, input:not([type="hidden"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="checkbox"], [type="radio"])';
   const feedback = new WeakMap();
   let nextId = 0;
 
@@ -12,7 +13,7 @@
   function fieldKind(field) {
     const { id, type, placeholder } = field;
     const hint = placeholder.replace(/\s/g, '');
-    if (type === 'search' || /search/i.test(id)) return 'search';
+    if ((type === 'search' && !field.hasAttribute('data-office-entry')) || /search/i.test(id)) return 'search';
     if (type === 'email') return 'email';
     if (type === 'tel' || field.inputMode === 'tel' || /^(?:f-tnum|custPhone|customerContact|contactNo|mobileNo)$/i.test(id)) return 'phone';
     if (field.matches('.kr-vin') || /^(?:f-vin|vin(?:_number|No)?|sh\d+_?vin)$/i.test(id)) return 'vin';
@@ -113,7 +114,12 @@
     field.inputMode = keyboardModes[kind];
     if (kind === 'phone') {
       field.type = 'tel';
-      field.autocomplete = 'tel';
+    } else if (field.type === 'text') {
+      if (kind !== 'search') {
+        field.setAttribute('data-office-entry', '');
+        field.enterKeyHint = 'done';
+      }
+      field.type = 'search';
     }
     if (kind === 'date' && field.id.startsWith('di_') && field.tabIndex < 0) field.tabIndex = 0;
     field.autocapitalize = kind === 'prose' ? 'sentences' : kind === 'name' ? 'words'
@@ -165,7 +171,7 @@
 
   document.addEventListener('input', onInput, true);
   document.addEventListener('focusin', event => {
-    if (event.target.matches(editable)) enhanceField(event.target);
+    if (event.target.matches(autofillControls)) prepareControl(event.target);
   });
   document.addEventListener('focusout', event => {
     const field = event.target;
@@ -196,9 +202,18 @@
     setFeedback(field, message);
   });
   document.addEventListener('keydown', handleSelectKeys);
+  document.addEventListener('keydown', event => {
+    // Escape should keep the value in data-entry fields that use the search input type.
+    if (event.key === 'Escape' && event.target.matches('input[data-office-entry]')) event.preventDefault();
+  });
+  function prepareControl(control) {
+    if (control.matches(autofillControls)) control.setAttribute('autocomplete', 'off');
+    if (control.matches(editable)) enhanceField(control);
+  }
+
   function enhanceWithin(root) {
-    if (root.matches?.(editable)) enhanceField(root);
-    root.querySelectorAll?.(editable).forEach(enhanceField);
+    if (root.matches) prepareControl(root);
+    root.querySelectorAll?.(autofillControls).forEach(prepareControl);
   }
 
   document.addEventListener('DOMContentLoaded', () => {

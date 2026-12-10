@@ -1959,7 +1959,7 @@
     // ─────── CLEAR ───────
     document.getElementById('btnClear').addEventListener('click', async () => {
       if (!(await customConfirm('Clear all form data?', 'Yes, Clear'))) return;
-      formWrap.querySelectorAll('input[type=text]:not([readonly]),textarea').forEach(el => {
+      formWrap.querySelectorAll('input:is([type=text], [type=search]):not([readonly]),textarea').forEach(el => {
         const defs = { serviceManager: 'NARENDRA KUMAR', warrantyManager: 'AASHISH GIRI', partsManager: 'MANOJ', serviceAdvisor: 'SHUBHAM', dtc: 'NA', partSupplier: 'HMIL', dealerCode: 'N3235', sh1Status: 'CURRENT', dealerName: 'Khanna Automart Pvt Ltd', tmNumber: 'NA', numVehicles: '1', partLotNo: 'NA', comment: 'Please review and do needful regarding concern.' };
         el.value = defs[el.id] || '';
         if (defs[el.id]) el.classList.add('pre'); else el.classList.remove('pre');

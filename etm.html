@@ -1864,7 +1864,7 @@
     document.getElementById('btnClear').addEventListener('click', async () => {
       if (!(await customConfirm('Clear all fields?', 'Yes, Clear'))) return;
       // Clear all text inputs and textareas
-      formWrap.querySelectorAll('input[type=text],textarea').forEach(el => { el.value = ''; el.classList.remove('pre'); el.style.borderColor = ''; el.style.boxShadow = ''; });
+      formWrap.querySelectorAll('input:is([type=text], [type=search]),textarea').forEach(el => { el.value = ''; el.classList.remove('pre'); el.style.borderColor = ''; el.style.boxShadow = ''; });
       // Clear hidden inputs (custom selects)
       formWrap.querySelectorAll('input[type=hidden]').forEach(el => el.value = '');
       // Reset custom select triggers

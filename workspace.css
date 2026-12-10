@@ -429,3 +429,43 @@ body { font-family: var(--ui-font); }
   .office-dashboard #saveDraftBtn { min-width: 44px; justify-content: center; }
   .office-dashboard #saveDraftBtn span { display: none; }
 }
+
+@media (max-width: 768px) {
+  .office-dashboard {
+    --bottom-nav-height: 64px;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: var(--bottom-nav-height);
+  }
+
+  .office-dashboard .hdr { flex-shrink: 0; }
+  .office-dashboard .layout { height: auto; min-height: 0; }
+
+  .office-form .actions,
+  .office-form .btn-row:has(#applyBtn),
+  .office-form #kc-actionsBar {
+    padding-block: 6px;
+  }
+
+  .office-form .modal-box,
+  .office-drafts .modal-box {
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+  }
+
+  .office-dashboard .confirm-modal {
+    top: calc((100% - var(--bottom-nav-height)) / 2);
+    max-height: calc(100% - var(--bottom-nav-height) - 16px);
+    max-width: calc(100% - 16px);
+    overflow-y: auto;
+  }
+}
+
+input[data-office-entry] {
+  appearance: none;
+}
+
+input[data-office-entry]::-webkit-search-cancel-button {
+  display: none;
+}

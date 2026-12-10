@@ -110,7 +110,7 @@
       // Assets      → Stale While Revalidate (fast + background update)
       // Update mila → Auto page reload — user kuch na kare
       const swCode = `
-const CACHE = 'officedesk-assets-v3';
+const CACHE = 'officedesk-assets-v6';
 const STATIC_ASSETS = [
   './workspace.css','./smart-inputs.js','./ppt-template.js','./heads.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
 ];
@@ -685,6 +685,7 @@ self.addEventListener('notificationclick', e => {
     }
 
     input[type=text],
+    input[type=search],
     input[type=number],
     input[type=date],
     input[type=tel],
@@ -1285,7 +1286,7 @@ self.addEventListener('notificationclick', e => {
       bottom: 0;
       left: 0;
       right: 0;
-      height: 64px;
+      height: var(--bottom-nav-height);
       background: var(--surface);
       border-top: 1px solid var(--border);
       z-index: 200;
@@ -1607,7 +1608,7 @@ self.addEventListener('notificationclick', e => {
       }
 
       .main {
-        padding: 16px 14px 88px;
+        padding: 16px 14px;
       }
 
       .main.full-bleed {
@@ -1674,9 +1675,6 @@ self.addEventListener('notificationclick', e => {
         padding: 16px;
       }
 
-      .layout {
-        height: calc(100vh - var(--hh) - 64px);
-      }
     }
 
     .vrow {
