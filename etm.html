@@ -1242,8 +1242,8 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./workspace.css?v=9">
-  <script defer src="./smart-inputs.js?v=9"></script>
+  <link rel="stylesheet" href="./workspace.css?v=10">
+  <script defer src="./smart-inputs.js?v=10"></script>
 </head>
 
 <body class="office-form">
@@ -1369,20 +1369,11 @@
     const btnInject = document.getElementById('btnInject');
 
     // ─────── TEMPLATE LOAD (relative path — same folder as etm.html) ───────
-    window.addEventListener('DOMContentLoaded', async () => {
-      formWrap.innerHTML = '<div style="text-align:center;font-size:13px;color:var(--text-muted);padding:32px;">Loading template (etm.pptx)…</div>';
-      try {
-        const r = await fetch('etm.pptx');
-        if (!r.ok) throw new Error('not found');
-        templateBuffer = await r.arrayBuffer();
-        document.getElementById('modeWrap').classList.add('show');
-        setMode('form');
-        clearStatus();
-      } catch (e) {
-        showStatus('Error: Could not load etm.pptx — make sure it is in the same folder.', 'error');
-        formWrap.innerHTML = '<div style="text-align:center;font-size:13px;color:var(--text-muted);padding:32px;">Template missing. Place etm.pptx in the same folder as etm.html.</div>';
-      }
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('modeWrap').classList.add('show');
+      setMode('form');
     });
+
 
     // ─────── MODAL ───────
     function customConfirm(msg, okLabel = 'Confirm') {
@@ -1416,7 +1407,8 @@
         histWrap.classList.add('show'); renderHistory(historySearch.value);
       } else {
         histWrap.classList.remove('show'); formWrap.style.display = 'block';
-        if (templateBuffer) { actionsBar.style.display = 'flex'; buildForm(); }
+        actionsBar.style.display = 'flex';
+        if (!formWrap.childElementCount) buildForm();
       }
     }
     const _mf = document.getElementById('modeForm'), _mh = document.getElementById('modeHistory');
@@ -1981,8 +1973,21 @@
     }
 
     // ─────── INJECT & GENERATE PPTX ───────
-    btnInject.addEventListener('click', async () => {
-      if (!templateBuffer) { showStatus('Template not loaded.', 'error'); return; }
+    btnInject.addEventListener('click', async ({ currentTarget: exportButton }) => {
+      if (!templateBuffer) {
+        exportButton.disabled = true;
+        try {
+          const response = await fetch('etm.pptx');
+          if (!response.ok) throw new Error('Template unavailable');
+          templateBuffer = await response.arrayBuffer();
+        } catch (error) {
+          showStatus('Could not load etm.pptx. Try Generate again once your connection is restored.', 'error');
+          statusEl.scrollIntoView({ block: 'center' });
+          return;
+        } finally {
+          exportButton.disabled = false;
+        }
+      }
       btnInject.disabled = true; btnInject.textContent = 'Generating…'; clearStatus();
       try {
         const data = collectData();

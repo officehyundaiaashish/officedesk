@@ -1386,8 +1386,8 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="./workspace.css?v=9">
-  <script defer src="./smart-inputs.js?v=9"></script>
+  <link rel="stylesheet" href="./workspace.css?v=10">
+  <script defer src="./smart-inputs.js?v=10"></script>
 </head>
 
 <body class="office-form">
@@ -1790,7 +1790,6 @@
         }
       }
 
-      formWrap.innerHTML = `<div class="no-file-msg">Fetching template (${filename})...</div>`;
       try {
         const response = await fetch(filename);
         if (!response.ok) throw new Error('File not found');
@@ -1798,41 +1797,25 @@
         clearStatus();
       } catch (err) {
         showStatus(`Error: Could not load ${filename} from the server.`, 'error');
-        formWrap.innerHTML = `<div class="no-file-msg">Template ${filename} missing. Please check your repository.</div>`;
         throw err;
       }
     }
 
-    async function setFormat(format) {
+    function setFormat(format) {
       snapshotCurrentForm();
       currentFormat = format;
       document.getElementById('formatNew').setAttribute('aria-pressed', String(document.getElementById('formatNew').classList.toggle('active', format === 'new')));
       document.getElementById('formatOld').setAttribute('aria-pressed', String(document.getElementById('formatOld').classList.toggle('active', format === 'old')));
 
-      try {
-        await loadTemplate(format);
-      } catch (err) {
-        console.warn("Template switch load error", err);
-      }
       if (currentMode !== 'history') {
         setMode(currentMode);
       }
     }
 
-    async function init() {
+    function init() {
       if (modeWrap) modeWrap.classList.add('show');
       formWrap.addEventListener('input', updateStepper);
-      try {
-        await loadTemplate('new');
-      } catch (err) {
-        console.error("Template buffer load error, building UI with offline fallback", err);
-      }
-      try {
-        setMode('tyre');
-        clearStatus();
-      } catch (err) {
-        console.error("Initial setMode failed", err);
-      }
+      setMode('tyre');
     }
 
     if (document.readyState === 'loading') {

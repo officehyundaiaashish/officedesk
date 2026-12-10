@@ -220,11 +220,25 @@
     enhanceWithin(document);
     const actions = document.querySelector('.form-actions');
     if (actions) {
+      const idleDelay = 3000;
+      let hideActions;
+      function showActions() {
+        window.clearTimeout(hideActions);
+        if (!actions.offsetHeight) return;
+        actions.classList.remove('is-idle');
+        hideActions = window.setTimeout(() => actions.classList.add('is-idle'), idleDelay);
+      }
       const actionSize = new ResizeObserver(() => {
         const height = actions.offsetHeight;
         document.documentElement.style.setProperty('--form-actions-clearance', height ? (height + 8) + 'px' : '0px');
+        showActions();
       });
       actionSize.observe(actions, { box: 'border-box' });
+      window.addEventListener('scroll', showActions, { capture: true, passive: true });
+      document.addEventListener('touchmove', showActions, { passive: true });
+      actions.addEventListener('focusin', showActions);
+      actions.addEventListener('focusout', showActions);
+      actions.addEventListener('pointerup', showActions);
     }
     const observer = new MutationObserver(records => {
       for (const record of records) {

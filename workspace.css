@@ -469,6 +469,13 @@ body { font-family: var(--ui-font); }
     background: var(--ui-surface);
     box-shadow: 0 8px 24px #0a173a30;
     z-index: 1000;
+    transition: opacity .2s ease, translate .2s ease;
+  }
+
+  .office-form .form-actions.is-idle:not(:has(:focus-visible)) {
+    opacity: 0;
+    translate: 0 4px;
+    pointer-events: none;
   }
 
   .office-form :is(.form-actions, #kc-actionsBar) .btn {
@@ -633,4 +640,14 @@ input[data-office-entry]::-webkit-search-cancel-button {
   .office-dashboard button.tool-card { min-height: 118px; }
   .office-form .mode-btns { flex-wrap: wrap; }
   .office-form .mode-btns .mode-btn { min-height: 44px; padding-inline: 10px; }
+}
+
+:where(button, a, [role="button"], .step, .cs-trigger, .custom-select-trigger, .date-trigger, .cs-opt, .hist-item) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) {
+  button:enabled:active, [role="button"]:active {
+    filter: brightness(.92);
+  }
 }
