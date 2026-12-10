@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <title>OfficeDesk</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
     rel="stylesheet">
@@ -110,7 +110,7 @@
       // Assets      → Stale While Revalidate (fast + background update)
       // Update mila → Auto page reload — user kuch na kare
       const swCode = `
-const CACHE = 'officedesk-assets-v6';
+const CACHE = 'officedesk-assets-v7';
 const STATIC_ASSETS = [
   './workspace.css','./smart-inputs.js','./ppt-template.js','./heads.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
 ];
@@ -1965,7 +1965,7 @@ self.addEventListener('notificationclick', e => {
       line-height: 1.5;
     }
   </style>
-  <link rel="stylesheet" href="./workspace.css">
+  <link rel="stylesheet" href="./workspace.css?v=7">
   <script defer src="./smart-inputs.js"></script>
 </head>
 
@@ -2641,6 +2641,26 @@ self.addEventListener('notificationclick', e => {
 
     // MAIN NAVIGATION & THEME LOGIC
     document.addEventListener("DOMContentLoaded", () => {
+      const mobileLayout = window.matchMedia("(max-width: 768px)");
+      const bottomNav = document.getElementById("mainBnav");
+      const layout = document.querySelector(".layout");
+      const viewport = window.visualViewport;
+      function fitMobileContent() {
+        if (!mobileLayout.matches) {
+          layout.style.removeProperty("--mobile-content-height");
+          return;
+        }
+        const visibleBottom = viewport && viewport.scale === 1
+          ? viewport.offsetTop + viewport.height : window.innerHeight;
+        const bottom = Math.min(bottomNav.getBoundingClientRect().top, visibleBottom);
+        const height = Math.max(0, Math.floor(bottom - layout.getBoundingClientRect().top));
+        layout.style.setProperty("--mobile-content-height", height + "px");
+      }
+      window.addEventListener("resize", fitMobileContent);
+      viewport?.addEventListener("resize", fitMobileContent);
+      viewport?.addEventListener("scroll", fitMobileContent);
+      fitMobileContent();
+
       document.querySelectorAll(".nav-item[data-view],.bnav-item[data-view]").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
       document.getElementById("themeBtn").addEventListener("click", toggleTheme);
       const sbEl = document.querySelector(".sidebar");

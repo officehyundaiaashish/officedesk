@@ -440,12 +440,18 @@ body { font-family: var(--ui-font); }
   }
 
   .office-dashboard .hdr { flex-shrink: 0; }
-  .office-dashboard .layout { height: auto; min-height: 0; }
+  .office-dashboard .layout {
+    height: auto;
+    min-height: 0;
+    max-height: var(--mobile-content-height, none);
+  }
 
   .office-form .actions,
   .office-form .btn-row:has(#applyBtn),
   .office-form #kc-actionsBar {
+    position: static;
     padding-block: 6px;
+    margin-bottom: 0;
   }
 
   .office-form .modal-box,
