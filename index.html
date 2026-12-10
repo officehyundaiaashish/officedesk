@@ -110,7 +110,7 @@
       // Assets      → Stale While Revalidate (fast + background update)
       // Update mila → Auto page reload — user kuch na kare
       const swCode = `
-const CACHE = 'officedesk-assets-v7';
+const CACHE = 'officedesk-assets-v9';
 const STATIC_ASSETS = [
   './workspace.css','./smart-inputs.js','./ppt-template.js','./heads.docx','./pwareg.xlsx','./etm.pptx','./agm.html','./agm.xlsx'
 ];
@@ -1352,26 +1352,9 @@ self.addEventListener('notificationclick', e => {
     }
 
     .more-arrow {
-      animation: bounceArrow 1.8s ease-in-out infinite;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    @keyframes bounceArrow {
-
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      30% {
-        transform: translateY(-4px);
-      }
-
-      60% {
-        transform: translateY(2px);
-      }
     }
 
     /* DRAWER OVERLAY */
@@ -1965,7 +1948,7 @@ self.addEventListener('notificationclick', e => {
       line-height: 1.5;
     }
   </style>
-  <link rel="stylesheet" href="./workspace.css?v=7">
+  <link rel="stylesheet" href="./workspace.css?v=9">
   <script defer src="./smart-inputs.js"></script>
 </head>
 
@@ -1978,11 +1961,7 @@ self.addEventListener('notificationclick', e => {
       </svg>
     </button>
     <a class="logo" href="#" onclick="switchView('dashboard'); return false;">
-      <div class="logo-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff"
-          stroke-width="2.2">
-          <rect x="2" y="3" width="20" height="14" rx="2" />
-          <path d="M8 21h8M12 17v4" />
-        </svg></div>
+      <div class="logo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8m-4-4v4M7 8h4m2 0h4M7 12h10"/></svg></div>
       OfficeDesk
     </a>
     <div class="hdr-sep"></div>
@@ -2000,11 +1979,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="btn btn-p" id="saveDraftBtn" aria-label="Save draft" title="Save draft"
         style="display:none; padding: 6px 12px; font-size: 12px; height: 34px;" onclick="saveCurrentFormDraft()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
-          <polyline points="17 21 17 13 7 13 7 21" />
-          <polyline points="7 3 7 8 15 8" />
-        </svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7Z"/><path d="M13 3v6a2 2 0 0 0 2 2h5M8 15h8m-8 3h5"/></svg>
         <span>Save draft</span>
       </button>
 
@@ -2033,76 +2008,40 @@ self.addEventListener('notificationclick', e => {
       <div class="sb-sec">
         <div class="sb-lbl">Workspace</div>
         <button class="nav-item active" data-view="dashboard" title="Dashboard">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-          </svg>Dashboard
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="2.3"/><rect x="13" y="3" width="8" height="8" rx="2.3"/><rect x="3" y="13" width="8" height="8" rx="2.3"/><rect x="13" y="13" width="8" height="8" rx="2.3"/></svg>Dashboard
         </button>
         <button class="nav-item" data-view="drafts" title="Drafts">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
-            <polyline points="17 21 17 13 7 13 7 21" />
-            <polyline points="7 3 7 8 15 8" />
-          </svg>Drafts
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7Z"/><path d="M13 3v6a2 2 0 0 0 2 2h5M8 15h8m-8 3h5"/></svg>Drafts
         </button>
         <button class="nav-item" data-view="backup" title="Backup & Restore">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17.5 19H9a7 7 0 116.71-9h1.79a4.5 4.5 0 110 9z" />
-            <polyline points="12 11 12 16" />
-            <polyline points="9 13 12 10 15 13" />
-          </svg>Backup & Restore
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 18H7a4.5 4.5 0 1 1 .8-8.93 6 6 0 0 1 11.57 1.3 3.85 3.85 0 0 1-.22 7.63H17M12 13v8m-3-5 3-3 3 3"/></svg>Backup & Restore
         </button>
       </div>
       <div class="sb-div"></div>
       <div class="sb-sec">
         <div class="sb-lbl">Warranty Tools</div>
         <button class="nav-item" data-view="letterheads" title="Letter Heads (DOCX)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <polyline points="22 6 12 13 2 6" />
-          </svg>Letter Heads
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 7 6.8 5a2 2 0 0 0 2.4 0L20 7"/></svg>Letter Heads
           <span class="nav-badge">DOCX</span>
         </button>
         <button class="nav-item" data-view="keycode" title="Key Code Form (XLS)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="7.5" cy="15.5" r="5.5" />
-            <path d="M21 2l-9.6 9.6" />
-            <path d="M15.5 7.5l3 3L22 7l-3-3" />
-          </svg>Key Code Form
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="10" r="4.5"/><path d="M12.2 11.8 21 17v3h-3v-2h-3v-2l-4-2.35M7 9h.01"/></svg>Key Code Form
           <span class="nav-badge">XLS</span>
         </button>
         <button class="nav-item" data-view="pwareg" title="PWA Regular (XLSX)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
-            <rect x="9" y="3" width="6" height="4" rx="1" />
-            <polyline points="9 14 11 16 15 12" />
-          </svg>PWA Regular
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m8 14 2.5 2.5L16 11"/></svg>PWA Regular
           <span class="nav-badge">XLSX</span>
         </button>
         <button class="nav-item" data-view="etm" title="ETM Form (PPT)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
-          </svg>ETM Form
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3m-12-2h2l1-3 1 5 1-2h2"/></svg>ETM Form
           <span class="nav-badge">PPT</span>
         </button>
         <button class="nav-item" data-view="agm" title="AGM Form (XLSX)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="7" width="18" height="10" rx="2" />
-            <line x1="22" y1="11" x2="22" y2="13" />
-            <polyline points="11 9.5 9 12.5 13 12.5 11 15.5" />
-          </svg>AGM Form
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="17" height="12" rx="3"/><path d="M22 10v4M11.5 8.5 8.5 13h4l-2 2.5"/></svg>AGM Form
           <span class="nav-badge">XLSX</span>
         </button>
         <button class="nav-item" data-view="alcazar" title="Alcazar Form (PPT)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 17h14v-5l-2-5H7l-2 5v5z" />
-            <circle cx="7.5" cy="17.5" r="1.5" />
-            <circle cx="16.5" cy="17.5" r="1.5" />
-            <path d="M5 12h14" />
-          </svg>Alcazar Form
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 11 1.6-4.2A3 3 0 0 1 9.4 5h5.2a3 3 0 0 1 2.8 1.8L19 11"/><rect x="3.5" y="11" width="17" height="7" rx="2.5"/><path d="M6 18v2m12-2v2M7 14.5h1m8 0h1"/></svg>Alcazar Form
           <span class="nav-badge">PPT</span>
         </button>
       </div>
@@ -2115,10 +2054,7 @@ self.addEventListener('notificationclick', e => {
             <h1>OfficeDesk</h1>
             <p>Dealership tools for warranty claims, service reports, and letterheads.</p>
           </div>
-          <div class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-            </svg></div>
+          <div class="wi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8m-4-4v4M7 8h4m2 0h4M7 12h10"/></svg></div>
         </div>
 
         <div class="ph">
@@ -2126,12 +2062,9 @@ self.addEventListener('notificationclick', e => {
         </div>
 
         <div class="tools-grid">
-          <button type="button" class="tool-card live" onclick="switchView('letterheads')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="letterheads" onclick="switchView('letterheads')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 7 6.8 5a2 2 0 0 0 2.4 0L20 7"/></svg>
             </div>
             <div>
               <div class="tool-name">Letter Heads</div>
@@ -2139,12 +2072,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('keycode')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" />
-                <path d="M7 11V7a5 5 0 0110 0v4" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="keycode" onclick="switchView('keycode')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="10" r="4.5"/><path d="M12.2 11.8 21 17v3h-3v-2h-3v-2l-4-2.35M7 9h.01"/></svg>
             </div>
             <div>
               <div class="tool-name">Key Code Form</div>
@@ -2152,14 +2082,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('pwareg')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="8" y1="13" x2="16" y2="13" />
-                <line x1="8" y1="17" x2="13" y2="17" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="pwareg" onclick="switchView('pwareg')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m8 14 2.5 2.5L16 11"/></svg>
             </div>
             <div>
               <div class="tool-name">PWA Regular</div>
@@ -2167,14 +2092,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('etm')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="etm" onclick="switchView('etm')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3m-12-2h2l1-3 1 5 1-2h2"/></svg>
             </div>
             <div>
               <div class="tool-name">ETM Form</div>
@@ -2182,15 +2102,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('agm')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-                <line x1="8" y1="10" x2="16" y2="10" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="agm" onclick="switchView('agm')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="17" height="12" rx="3"/><path d="M22 10v4M11.5 8.5 8.5 13h4l-2 2.5"/></svg>
             </div>
             <div>
               <div class="tool-name">AGM Form</div>
@@ -2198,14 +2112,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('alcazar')">
-            <div class="tool-icon" style="background:var(--accent-s);color:var(--accent)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="alcazar" onclick="switchView('alcazar')">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 11 1.6-4.2A3 3 0 0 1 9.4 5h5.2a3 3 0 0 1 2.8 1.8L19 11"/><rect x="3.5" y="11" width="17" height="7" rx="2.5"/><path d="M6 18v2m12-2v2M7 14.5h1m8 0h1"/></svg>
             </div>
             <div>
               <div class="tool-name">Alcazar Form</div>
@@ -2213,13 +2122,9 @@ self.addEventListener('notificationclick', e => {
             </div>
           </button>
 
-          <button type="button" class="tool-card live" onclick="switchView('backup')" style="border-color: var(--accent); background: var(--accent-s);">
-            <div class="tool-icon" style="background:var(--accent);color:#fff">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
+          <button type="button" class="tool-card live" data-tool="backup" onclick="switchView('backup')" style="border-color: var(--accent); background: var(--accent-s);">
+            <div class="tool-icon">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 18H7a4.5 4.5 0 1 1 .8-8.93 6 6 0 0 1 11.57 1.3 3.85 3.85 0 0 1-.22 7.63H17M12 13v8m-3-5 3-3 3 3"/></svg>
             </div>
             <div>
               <div class="tool-name" style="color: var(--accent); font-weight: 600;">Backup & Restore</div>
@@ -2454,12 +2359,7 @@ self.addEventListener('notificationclick', e => {
     <div class="drawer-items">
       <button class="drawer-item" data-view="dashboard" onclick="drawerNav('dashboard')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="7" height="7" />
-            <rect x="14" y="3" width="7" height="7" />
-            <rect x="14" y="14" width="7" height="7" />
-            <rect x="3" y="14" width="7" height="7" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="2.3"/><rect x="13" y="3" width="8" height="8" rx="2.3"/><rect x="3" y="13" width="8" height="8" rx="2.3"/><rect x="13" y="13" width="8" height="8" rx="2.3"/></svg>
         </div>
         <div class="drawer-item-label">Home</div>
         <span class="drawer-item-badge">—</span>
@@ -2467,11 +2367,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="drafts" onclick="drawerNav('drafts')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
-            <polyline points="17 21 17 13 7 13 7 21" />
-            <polyline points="7 3 7 8 15 8" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-7Z"/><path d="M13 3v6a2 2 0 0 0 2 2h5M8 15h8m-8 3h5"/></svg>
         </div>
         <div class="drawer-item-label">Drafts</div>
         <span class="drawer-item-badge">Local</span>
@@ -2479,11 +2375,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="backup" onclick="drawerNav('backup')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 18H7a4.5 4.5 0 1 1 .8-8.93 6 6 0 0 1 11.57 1.3 3.85 3.85 0 0 1-.22 7.63H17M12 13v8m-3-5 3-3 3 3"/></svg>
         </div>
         <div class="drawer-item-label">Backup & Restore</div>
         <span class="drawer-item-badge">Cloud</span>
@@ -2491,10 +2383,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="letterheads" onclick="drawerNav('letterheads')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 7 6.8 5a2 2 0 0 0 2.4 0L20 7"/></svg>
         </div>
         <div class="drawer-item-label">Letter Heads</div>
         <span class="drawer-item-badge">DOCX</span>
@@ -2502,10 +2391,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="keycode" onclick="drawerNav('keycode')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" />
-            <path d="M7 11V7a5 5 0 0110 0v4" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="10" r="4.5"/><path d="M12.2 11.8 21 17v3h-3v-2h-3v-2l-4-2.35M7 9h.01"/></svg>
         </div>
         <div class="drawer-item-label">Key Code</div>
         <span class="drawer-item-badge">XLS</span>
@@ -2513,12 +2399,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="pwareg" onclick="drawerNav('pwareg')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="8" y1="13" x2="16" y2="13" />
-            <line x1="8" y1="17" x2="13" y2="17" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m8 14 2.5 2.5L16 11"/></svg>
         </div>
         <div class="drawer-item-label">PWA Regular</div>
         <span class="drawer-item-badge">XLSX</span>
@@ -2526,12 +2407,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="etm" onclick="drawerNav('etm')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3m-12-2h2l1-3 1 5 1-2h2"/></svg>
         </div>
         <div class="drawer-item-label">ETM Form</div>
         <span class="drawer-item-badge">PPT</span>
@@ -2539,13 +2415,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="agm" onclick="drawerNav('agm')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-            <line x1="8" y1="10" x2="16" y2="10" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="17" height="12" rx="3"/><path d="M22 10v4M11.5 8.5 8.5 13h4l-2 2.5"/></svg>
         </div>
         <div class="drawer-item-label">AGM Form</div>
         <span class="drawer-item-badge">XLSX</span>
@@ -2553,12 +2423,7 @@ self.addEventListener('notificationclick', e => {
 
       <button class="drawer-item" data-view="alcazar" onclick="drawerNav('alcazar')">
         <div class="drawer-item-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 11 1.6-4.2A3 3 0 0 1 9.4 5h5.2a3 3 0 0 1 2.8 1.8L19 11"/><rect x="3.5" y="11" width="17" height="7" rx="2.5"/><path d="M6 18v2m12-2v2M7 14.5h1m8 0h1"/></svg>
         </div>
         <div class="drawer-item-label">Alcazar</div>
         <span class="drawer-item-badge">PPT</span>
@@ -2579,39 +2444,23 @@ self.addEventListener('notificationclick', e => {
 
   <nav class="bnav" id="mainBnav" aria-label="Quick navigation">
     <button class="bnav-item active" data-view="dashboard">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="3" y="3" width="7" height="7" />
-        <rect x="14" y="3" width="7" height="7" />
-        <rect x="14" y="14" width="7" height="7" />
-        <rect x="3" y="14" width="7" height="7" />
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="2.3"/><rect x="13" y="3" width="8" height="8" rx="2.3"/><rect x="3" y="13" width="8" height="8" rx="2.3"/><rect x="13" y="13" width="8" height="8" rx="2.3"/></svg>
       Home
     </button>
     <button class="bnav-item" data-view="letterheads">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4 7 6.8 5a2 2 0 0 0 2.4 0L20 7"/></svg>
       Letter Heads
     </button>
     <button class="bnav-item" data-view="keycode">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <rect x="3" y="11" width="18" height="11" rx="2" />
-        <path d="M7 11V7a5 5 0 0110 0v4" />
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="10" r="4.5"/><path d="M12.2 11.8 21 17v3h-3v-2h-3v-2l-4-2.35M7 9h.01"/></svg>
       Key Code
     </button>
     <button class="bnav-item" data-view="pwareg">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="8" y1="13" x2="16" y2="13" />
-        <line x1="8" y1="17" x2="13" y2="17" />
-      </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="16" rx="3"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="m8 14 2.5 2.5L16 11"/></svg>
       PWA Regular
     </button>
     <button class="bnav-more" id="bnavMore" aria-controls="navDrawer" aria-expanded="false" onclick="toggleDrawer()">
-      <div class="more-arrow" id="moreArrow">
+      <div class="more-arrow">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <polyline points="18 15 12 9 6 15" />
         </svg>
@@ -2992,7 +2841,6 @@ self.addEventListener('notificationclick', e => {
       const overlay = document.getElementById('drawerOverlay');
       const drawer = document.getElementById('navDrawer');
       const moreBtn = document.getElementById('bnavMore');
-      const arrow = document.getElementById('moreArrow');
       const isOpen = drawer.classList.contains('open');
       if (isOpen) {
         closeDrawer();
@@ -3004,9 +2852,6 @@ self.addEventListener('notificationclick', e => {
         moreBtn.setAttribute('aria-expanded', 'true');
         (drawer.querySelector('[aria-current=page]') || drawer.querySelector('button')).focus({ preventScroll: true });
         moreBtn.classList.add('open');
-        arrow.style.animation = 'none';
-        arrow.style.transform = 'rotate(180deg)';
-        arrow.style.transition = 'transform 300ms ease';
       }
     }
 
@@ -3014,19 +2859,15 @@ self.addEventListener('notificationclick', e => {
       const overlay = document.getElementById('drawerOverlay');
       const drawer = document.getElementById('navDrawer');
       const moreBtn = document.getElementById('bnavMore');
-      const arrow = document.getElementById('moreArrow');
       overlay.classList.remove('visible');
       if (drawer.contains(document.activeElement)) moreBtn.focus({ preventScroll: true });
       drawer.inert = true;
       drawer.classList.remove('open');
       moreBtn.setAttribute('aria-expanded', 'false');
       moreBtn.classList.remove('open');
-      arrow.style.transform = 'rotate(0deg)';
       setTimeout(() => {
         if (drawer.classList.contains('open')) return;
         overlay.classList.remove('open');
-        arrow.style.animation = 'bounceArrow 1.8s ease-in-out infinite';
-        arrow.style.transition = '';
       }, 320);
     }
 

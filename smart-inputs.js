@@ -218,6 +218,14 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     enhanceWithin(document);
+    const actions = document.querySelector('.form-actions');
+    if (actions) {
+      const actionSize = new ResizeObserver(() => {
+        const height = actions.offsetHeight;
+        document.documentElement.style.setProperty('--form-actions-clearance', height ? (height + 8) + 'px' : '0px');
+      });
+      actionSize.observe(actions, { box: 'border-box' });
+    }
     const observer = new MutationObserver(records => {
       for (const record of records) {
         for (const node of record.addedNodes) enhanceWithin(node);
